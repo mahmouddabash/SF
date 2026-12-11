@@ -336,3 +336,6 @@ html[lang="ar"] .prints-tag{font-family:"El Messiri",sans-serif;font-size:12.5px
 .thumbs .th.active{border-color:var(--accent)}
 #mainArt{transition:opacity .25s}
 #mainArt.fading{opacity:0}
+
+/* sold cards: no price label, keep the badge on the end */
+.card .row .badge{margin-inline-start:auto}
