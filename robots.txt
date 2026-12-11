@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://safiyahfathy.pages.dev/sitemap.xml
