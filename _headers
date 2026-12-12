@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-+OP4i37c/MSWOCI8wng/yhvJieSuxuL7D1RzAGcSuq0=' 'sha256-1qHfRB2Ezh/GP6DTcR4OSVd9e9HbDyrZ1ReLU75xH0k=' 'sha256-2qnyJmzk3SiZUo9kfmR4p+HSPkYm+CsyAqbM+YudoYw=' 'sha256-COChxbh7jNjvd3h/dqAHe9puqRQktJPHMWjjQeqysBQ=' 'sha256-Ey233qDwjYoWgG9or0q37ENtKXYOAOKD8D36KQKgQlU=' 'sha256-Im7L4eYOXCwBcfaVlHV4OishboG2idsmekX69r8GKpM=' 'sha256-Njl/Zo5s7/lRngFUChlZlRbY623mfT6Smu2HHBCEWSA=' 'sha256-P2DdTtuwjyP2Ks56H6KpZuS3sV8SMkbHivXqFLTx8LU=' 'sha256-fu8fTIepteZwWjuzucFElYv96AHK3VCDPzRhqwsnUao=' 'sha256-inmV1DQoJmmbuDPWN6BLxB01pYljZ4eFalsAhfqRKnY=' 'sha256-nUQiWh3NfGXtcjOf1ClJD6gpFyRRzhRcixvvkooo2gQ=' 'sha256-xNu6CV2QYXgY2I8PshCqcVAVOpX/kzGYODzkOLpslhg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:
+/assets/*
+  Cache-Control: public, max-age=3600, must-revalidate
+/images/*
+  Cache-Control: public, max-age=604800

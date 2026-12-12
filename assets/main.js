@@ -8,6 +8,36 @@ const EMAIL = "safiyahxf@gmail.com";
 /* ═══ translations ═══ */
 const I18N = {
 en: {
+  skip:"Skip to content",
+  filterAll:"All works",
+  filterAvailable:"Available originals",
+  filterSold:"Sold originals",
+  searchLabel:"Search artworks",
+  searchPlaceholder:"Search titles or stories",
+  noResults:"No matching artworks. Try a different search.",
+  galleryControls:"Filter collection",
+  zoomLabel:"Enlarge artwork",
+  closeLabel:"Close image viewer",
+  zoomIn:"Zoom in",
+  zoomOut:"Zoom out",
+  zoomReset:"Reset zoom",
+  photoLabel:"View photo",
+  copyFailed:"Copy this message manually:",
+  formPrivacy:"Only share the city and details needed for your inquiry. Nothing is sent until you choose a contact method.",
+  copyRequest:"Copy request",
+  emailDirect:"Email the artist",
+  heroFeatured:"Explore featured work",
+  prevLabel:"Previous works",
+  nextLabel:"Next works",
+  themeLabel:"Toggle dark mode",
+  langLabel:"Switch to Arabic",
+  navLabel:"Main navigation",
+  footNav:"Footer navigation",
+  photosLabel:"Artwork photos",
+  worksLabel:"Selected works",
+  filterCount:"Showing {n} of {total} works",
+  copyRequestOk:"Request copied. Paste it into your preferred contact app.",
+  noScript:"JavaScript is needed for the request builder. You can still contact the artist directly by email or Instagram.",
   dir:"ltr", toggle:"ع",
   navHome:"Home", navGallery:"Gallery", navCommissions:"Commissions", navAbout:"About",
   heroEyebrow:"Original Acrylic Paintings",
@@ -73,6 +103,36 @@ en: {
   printMsg:t=>"Hello Safiyah 🌿 I'd like to order a print of \""+t+"\" — could you share the available sizes and prices?"
 },
 ar: {
+  skip:"انتقل إلى المحتوى",
+  filterAll:"كل الأعمال",
+  filterAvailable:"أعمال أصلية متاحة",
+  filterSold:"أعمال أصلية مُباعة",
+  searchLabel:"ابحث عن لوحة",
+  searchPlaceholder:"ابحث بالعنوان أو القصة",
+  noResults:"لا توجد أعمال مطابقة. جرّب بحثًا آخر.",
+  galleryControls:"تصفية المجموعة",
+  zoomLabel:"تكبير اللوحة",
+  closeLabel:"إغلاق عارض الصور",
+  zoomIn:"تكبير",
+  zoomOut:"تصغير",
+  zoomReset:"إعادة ضبط التكبير",
+  photoLabel:"عرض الصورة",
+  copyFailed:"انسخ الرسالة يدويًا:",
+  formPrivacy:"شارك المدينة والتفاصيل الضرورية فقط. لن يُرسل شيء حتى تختار وسيلة التواصل.",
+  copyRequest:"نسخ الطلب",
+  emailDirect:"راسل الفنانة بالإيميل",
+  heroFeatured:"استكشف العمل المميز",
+  prevLabel:"الأعمال السابقة",
+  nextLabel:"الأعمال التالية",
+  themeLabel:"تبديل الوضع الداكن",
+  langLabel:"Switch to English",
+  navLabel:"القائمة الرئيسية",
+  footNav:"قائمة التذييل",
+  photosLabel:"صور اللوحة",
+  worksLabel:"أعمال مختارة",
+  filterCount:"عرض {n} من {total} أعمال",
+  copyRequestOk:"تم نسخ الطلب. الصقه في تطبيق التواصل المفضل.",
+  noScript:"يلزم جافاسكريبت لتجهيز الطلب. يمكنك التواصل مباشرة بالإيميل أو إنستغرام.",
   dir:"rtl", toggle:"EN",
   navHome:"الرئيسية", navGallery:"المعرض", navCommissions:"اطلب عملاً", navAbout:"عن الفنانة",
   heroEyebrow:"لوحات أكريليك أصلية",
@@ -218,18 +278,20 @@ const ARTWORKS = [
 /* ═══ engine ═══ */
 const $  = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
-let lang = localStorage.getItem("sf-lang") || "en";
-let theme = localStorage.getItem("sf-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+function readPref(key){ try { return localStorage.getItem(key); } catch { return null; } }
+function writePref(key,value){ try { localStorage.setItem(key,value); } catch {} }
+let lang = readPref("sf-lang")==="ar" ? "ar" : "en";
+let theme = ["light","dark"].includes(readPref("sf-theme")) ? readPref("sf-theme") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2z"/></svg>';
 function setTheme(t){
-  theme = t; localStorage.setItem("sf-theme", t);
+  theme = t; writePref("sf-theme", t);
   document.documentElement.dataset.theme = t;
-  $$(".theme").forEach(b => b.innerHTML = t==="dark" ? SUN : MOON);
+  $$(".theme").forEach(b => { b.innerHTML = t==="dark" ? SUN : MOON; b.setAttribute("aria-pressed", String(t==="dark")); });
 }
 
 function setLang(L){
-  lang = L; localStorage.setItem("sf-lang", L);
+  lang = L; writePref("sf-lang", L);
   const t = I18N[L];
   document.documentElement.lang = L;
   document.documentElement.dir  = t.dir;
@@ -246,12 +308,16 @@ function setLang(L){
   $$("[data-art-status]").forEach(el => {
     const a = ARTWORKS.find(x=>x.id===el.dataset.artStatus); if(!a) return;
     el.textContent = t[a.status==="available"?"available":"sold"];
-    el.className = "badge " + (a.status==="available"?"av":"sold");
+    if(el.classList.contains("badge")){ el.classList.toggle("av",a.status==="available"); el.classList.toggle("sold",a.status!=="available"); }
   });
   // form selects
   const ft = $("#f-type"), fd = $("#f-deliver");
   if (ft) fillSelect(ft, t.types);
   if (fd) fillSelect(fd, t.delivers);
+  $$('[data-ka]').forEach(el => el.setAttribute('aria-label',t[el.dataset.ka]));
+  $$('.lang').forEach(b=>b.setAttribute('aria-label', t.langLabel));
+  $$('.th').forEach((b,i)=>b.setAttribute('aria-label',t.photoLabel+' '+(i+1)));
+  $$('img[data-art-alt]').forEach(im=>{ const a=ARTWORKS.find(x=>x.id===im.dataset.artAlt); if(a) im.alt=a.t[L]+(L==='ar'?' — لوحة لصفية فتحي':' — painting by Safiyah Fathy'); });
   document.dispatchEvent(new CustomEvent("langchange",{detail:L}));
 }
 function fillSelect(sel, opts){
@@ -268,33 +334,18 @@ document.addEventListener("DOMContentLoaded", () => {
   $$(".theme").forEach(b => b.addEventListener("click", () => setTheme(theme==="dark"?"light":"dark")));
   setTheme(theme);
 
-  // scroll-reveal animations (skipped if user prefers reduced motion)
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const targets = $$(".card,.step,.tcard,.faq details,.detail .info,.detail .art,.about .portrait,.about .bio,.story-text,.sec-head,.hero > div");
-    targets.forEach(el => {
-      const sibs = [...el.parentElement.children].filter(c => c.matches?.(".card,.step,.tcard"));
-      const i = sibs.indexOf(el);
-      if (i > 0) el.style.transitionDelay = (Math.min(i,6)*70)+"ms";
-      el.classList.add("rv");
-    });
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-    }), {threshold:.12, rootMargin:"0px 0px -6% 0px"});
-    targets.forEach(el => io.observe(el));
-  }
-
   // whatsapp links
   $$(".wa-link").forEach(a => a.href = "https://wa.me/" + WHATSAPP);
 
-  // "ask about this piece" links (artwork pages)
-  $$("[data-ask]").forEach(a => {
-    a.addEventListener("click", e => {
-      e.preventDefault();
-      const art = ARTWORKS.find(x=>x.id===a.dataset.ask);
-      const m = I18N[lang].askMsg(art ? art.t[lang] : "");
-      window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m), "_blank");
-    });
-  });
+  function updateContactLinks(){
+    for(const a of $$('[data-ask],[data-printask]')){
+      const isPrint=a.hasAttribute('data-printask');
+      const art=ARTWORKS.find(x=>x.id===(isPrint?a.dataset.printask:a.dataset.ask));
+      const message=I18N[lang][isPrint?'printMsg':'askMsg'](art?.t[lang]||'');
+      a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message);
+    }
+  }
+  document.addEventListener('langchange',updateContactLinks);
 
   // helpers: compose form message / copy to clipboard / toast
   function buildFormMsg(){
@@ -311,7 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function toast(text){
     let t=$(".toast");
-    if(!t){ t=document.createElement("div"); t.className="toast"; document.body.append(t); }
+    if(!t){ t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); document.body.append(t); }
     t.textContent=text; t.classList.add("show");
     clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"), 3200);
   }
@@ -320,94 +371,96 @@ document.addEventListener("DOMContentLoaded", () => {
     catch(e){
       try{
         const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
-        document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); return true;
+        document.body.append(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok;
       }catch(e2){ return false; }
     }
   }
 
-  // IG DM buttons: copy ready message, toast, then open the DM
-  $$("[data-igsend]").forEach(a => {
-    a.addEventListener("click", async e => {
-      e.preventDefault();
-      const ok = await copyText(buildFormMsg());
-      if(ok) toast(I18N[lang].copied);
-      setTimeout(()=>window.open("https://ig.me/m/_safiyys","_blank"), ok?450:0);
+  // Native links open synchronously; copying is optional and never blocks navigation.
+  async function copyOrShow(message,success){
+    if(await copyText(message)) toast(success);
+    else window.prompt(I18N[lang].copyFailed,message);
+  }
+  $$('[data-igsend]').forEach(a=>a.addEventListener('click',()=>{
+    if($('#f-name')?.value.trim()) copyOrShow(buildFormMsg(),I18N[lang].copied);
+  }));
+  $$('[data-igask]').forEach(a=>a.addEventListener('click',()=>{
+    const art=ARTWORKS.find(x=>x.id===a.dataset.igask);
+    copyOrShow(I18N[lang].askMsg(art?.t[lang]||''),I18N[lang].copied);
+  }));
+  $$('[data-share]').forEach(btn=>btn.addEventListener('click',async()=>{
+    const url=location.href;
+    if(navigator.share){ try { await navigator.share({title:document.title,url}); return; } catch(e){ if(e.name==='AbortError') return; } }
+    await copyOrShow(url,I18N[lang].linkCopied);
+  }));
+  const form=$('#commissionForm');
+  if(form){
+    const nameEl=$('#f-name'),err=$('#formErr');
+    function validate(){
+      const ok=!!nameEl.value.trim();
+      err.classList.toggle('show',!ok); nameEl.setAttribute('aria-invalid',String(!ok));
+      if(!ok) nameEl.focus(); return ok;
+    }
+    nameEl.addEventListener('input',()=>{err.classList.remove('show');nameEl.removeAttribute('aria-invalid');});
+    form.addEventListener('submit',e=>{
+      e.preventDefault(); if(!validate()) return;
+      const subject=(lang==='ar'?'طلب عمل فني — ':'Commission request — ')+nameEl.value.trim();
+      location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(buildFormMsg());
     });
-  });
-  $$("[data-share]").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      const url = location.href;
-      if (navigator.share) {
-        try { await navigator.share({ title: document.title, url }); } catch(e){}
-      } else {
-        const ok = await copyText(url);
-        if (ok) toast(I18N[lang].linkCopied);
-      }
-    });
-  });
+    $('#copyRequest').addEventListener('click',()=>{if(validate()) copyOrShow(buildFormMsg(),I18N[lang].copyRequestOk);});
+  }
 
-  $$("[data-printask]").forEach(a => {
-    a.addEventListener("click", e => {
-      e.preventDefault();
-      const art = ARTWORKS.find(x=>x.id===a.dataset.printask);
-      const m = I18N[lang].printMsg(art ? art.t[lang] : "");
-      window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m), "_blank");
-    });
-  });
-
-  $$("[data-igask]").forEach(a => {
-    a.addEventListener("click", async e => {
-      e.preventDefault();
-      const art = ARTWORKS.find(x=>x.id===a.dataset.igask);
-      const ok = await copyText(I18N[lang].askMsg(art ? art.t[lang] : ""));
-      if(ok) toast(I18N[lang].copied);
-      setTimeout(()=>window.open("https://ig.me/m/_safiyys","_blank"), ok?450:0);
-    });
-  });
-
-  // order form
-  const send = $("#sendBtn");
-  if (send) send.addEventListener("click", () => {
-    const nameEl=$("#f-name"), err=$("#formErr"), name=nameEl.value.trim();
-    if(!name){ err.classList.add("show"); nameEl.focus(); return; }
-    err.classList.remove("show");
-    const M=I18N[lang].msg;
-    let msg=M.hi+"\n"+M.intro+"\n\n";
-    msg+="• "+M.name+": "+name+"\n";
-    msg+="• "+M.type+": "+$("#f-type").value+"\n";
-    msg+="• "+M.deliver+": "+$("#f-deliver").value+"\n";
-    const city=$("#f-city").value.trim(), notes=$("#f-notes").value.trim();
-    if(city)  msg+="• "+M.city+": "+city+"\n";
-    if(notes) msg+="• "+M.details+": "+notes+"\n";
-    const subject = (lang==="ar" ? "طلب عمل فني — " : "Commission request — ") + name;
-    location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
-  });
-
-  // artwork photo gallery: thumbnails swap the main image
-  const mainArt = $("#mainArt");
-  if (mainArt) {
-    $$(".thumbs .th").forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (btn.classList.contains("active")) return;
-        $$(".thumbs .th").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        mainArt.classList.add("fading");
-        setTimeout(() => {
-          mainArt.src = btn.dataset.src;
-          mainArt.onload = () => mainArt.classList.remove("fading");
-        }, 200);
+  // Filter and search without reloading the collection.
+  const filters=$('#galleryFilters');
+  if(filters){
+    filters.hidden=false;
+    let selected='all';
+    const cards=[...$$('#galleryGrid .card')], search=$('#gallerySearch');
+    function renderGallery(){
+      const q=search.value.trim().toLocaleLowerCase(); let count=0;
+      cards.forEach(card=>{
+        const a=ARTWORKS.find(x=>x.id===card.dataset.artId);
+        const hay=a?[a.t.en,a.t.ar,a.d.en,a.d.ar,a.story.en,a.story.ar,a.m.en,a.m.ar].join(' ').toLocaleLowerCase():'';
+        const visible=!!a&&(selected==='all'||a.status===selected)&&(!q||hay.includes(q));
+        card.hidden=!visible; if(visible) count++;
       });
-    });
+      $('#galleryCount').textContent=I18N[lang].filterCount.replace('{n}',count).replace('{total}',cards.length);
+      $('#galleryEmpty').hidden=count!==0;
+    }
+    $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+      selected=b.dataset.filter; $$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderGallery();
+    }));
+    search.addEventListener('input',renderGallery); document.addEventListener('langchange',renderGallery);
+  }
+
+  // Load selected image before switching; ignore stale rapid selections.
+  const mainArt=$('#mainArt');
+  if(mainArt){
+    let sequence=0;
+    $$('.thumbs .th').forEach(btn=>btn.addEventListener('click',()=>{
+      const token=++sequence, preload=new Image();
+      if(btn.classList.contains('active')) return;
+      preload.onload=()=>{
+        if(token!==sequence) return;
+        mainArt.width=preload.naturalWidth; mainArt.height=preload.naturalHeight; mainArt.src=btn.dataset.src;
+        $$('.thumbs .th').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
+      };
+      preload.onerror=()=>{if(token===sequence) toast(lang==='ar'?'تعذّر تحميل الصورة':'Could not load image');};
+      preload.src=btn.dataset.src;
+    }));
   }
 
   // zoomable lightbox (artwork pages): wheel / pinch to zoom, drag to pan, double-click toggles
   const lbTrigger = $("[data-zoom]");
   if (lbTrigger){
-    const lb=document.createElement("div"); lb.className="lb";
-    const im=document.createElement("img"); im.src=lbTrigger.querySelector("img").src; im.className="zoomable";
-    lb.append(im); document.body.append(lb);
+    const lb=document.createElement('dialog'); lb.className='lb'; lb.setAttribute('aria-label','Enlarge artwork'); lb.dataset.ka='zoomLabel';
+    const im=document.createElement('img'); im.className='zoomable';
+    const tools=document.createElement('div'); tools.className='lb-tools';
+    const controls=[['zoomOut','−'],['zoomIn','+'],['zoomReset','1:1'],['closeLabel','×']];
+    const buttons=controls.map(([key,label])=>{const b=document.createElement('button');b.type='button';b.dataset.ka=key;b.textContent=label;tools.append(b);return b;});
+    lb.append(im,tools); document.body.append(lb);
     let sc=1, tx=0, ty=0;
-    const apply=()=>{ im.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`; im.classList.toggle("zoomed", sc>1.02); };
+    const apply=()=>{ const maxX=Math.max(0,(im.offsetWidth*sc-lb.clientWidth)/2+40), maxY=Math.max(0,(im.offsetHeight*sc-lb.clientHeight)/2+40); tx=Math.max(-maxX,Math.min(maxX,tx)); ty=Math.max(-maxY,Math.min(maxY,ty)); im.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`; im.classList.toggle("zoomed", sc>1.02); };
     const reset=()=>{ sc=1; tx=0; ty=0; apply(); };
     const clampZ=v=>Math.min(4, Math.max(1, v));
     function zoomAt(cx, cy, factor){
@@ -416,11 +469,15 @@ document.addEventListener("DOMContentLoaded", () => {
       if (sc <= 1.02){ tx=0; ty=0; sc=1; }
       apply();
     }
-    lbTrigger.addEventListener("click",()=>{ im.src = lbTrigger.querySelector("img").src; reset(); lb.classList.add("open"); document.body.style.overflow="hidden"; });
-    const close=()=>{ lb.classList.remove("open"); document.body.style.overflow=""; };
-    lb.addEventListener("click",e=>{ if(e.target===lb) close(); });
-    document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+    lbTrigger.addEventListener('click',()=>{const source=lbTrigger.querySelector('img'); im.src=source.src; im.alt=source.alt; lb.showModal(); reset(); document.body.style.overflow='hidden'; buttons[3].focus();});
+    const close=()=>{if(lb.open) lb.close();};
+    lb.addEventListener('close',()=>{document.body.style.overflow='';lbTrigger.focus();});
+    lb.addEventListener('click',e=>{if(e.target===lb) close();});
+    buttons[0].addEventListener('click',()=>zoomAt(0,0,0.8));
+    buttons[1].addEventListener('click',()=>zoomAt(0,0,1.25));
+    buttons[2].addEventListener('click',reset); buttons[3].addEventListener('click',close);
     lb.addEventListener("wheel",e=>{
+      if(e.target!==im) return;
       e.preventDefault();
       const rect=im.getBoundingClientRect();
       zoomAt(e.clientX-rect.left-rect.width/2+tx, e.clientY-rect.top-rect.height/2+ty, e.deltaY<0?1.18:0.85);
@@ -452,45 +509,50 @@ document.addEventListener("DOMContentLoaded", () => {
     im.addEventListener("pointerup",upP); im.addEventListener("pointercancel",upP);
   }
 
-  // featured works slider (home): auto-advances every 3s, always on;
-  // manual control pauses briefly (9s) then resumes automatically
-  const ft = $("#featTrack");
-  if (ft) {
-    const step = () => {
-      const card = ft.querySelector(".card");
-      return card ? card.getBoundingClientRect().width + 30 : ft.clientWidth * 0.8;
-    };
-    const atEnd = () => ft.scrollLeft + ft.clientWidth >= ft.scrollWidth - 8;
-    const advance = () => {
-      if (atEnd()) ft.scrollTo({left:0, behavior:"smooth"});
-      else ft.scrollBy({left: step(), behavior:"smooth"});
-    };
-    let timer = null, resumeT = null, hovering = false;
-    const start = () => { if (!timer) timer = setInterval(advance, 3000); };
-    const stop  = () => { clearInterval(timer); timer = null; };
-    const pauseThenResume = () => {
-      stop(); clearTimeout(resumeT);
-      resumeT = setTimeout(() => { if (!hovering) start(); }, 9000);
-    };
-    $("#featPrev")?.addEventListener("click", () => { pauseThenResume(); ft.scrollBy({left:-step(), behavior:"smooth"}); });
-    $("#featNext")?.addEventListener("click", () => { pauseThenResume(); advance(); });
-    // hover-pause only on devices that actually hover (not touch)
-    if (window.matchMedia("(hover: hover)").matches) {
-      const car = ft.closest(".carousel");
-      car.addEventListener("mouseenter", () => { hovering = true; stop(); });
-      car.addEventListener("mouseleave", () => { hovering = false; clearTimeout(resumeT); start(); });
+  // Featured slider: advances every 3s and loops. Arrows, drag, hover or keyboard focus
+  // pause it; it resumes on its own after 9s of no interaction.
+  const ft=$('#featTrack');
+  if(ft){
+    const prev=$('#featPrev'),next=$('#featNext');
+    const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step=()=>ft.querySelector('.card').getBoundingClientRect().width+parseFloat(getComputedStyle(ft).gap||0);
+    const atEnd=()=>ft.scrollLeft+ft.clientWidth>=ft.scrollWidth-8;
+    const go=left=>ft.scrollTo({left,behavior:reduce()?'instant':'smooth'});
+    const advance=()=>atEnd()?go(0):go(ft.scrollLeft+step());
+    function sync(){prev.disabled=ft.scrollLeft<=2;next.disabled=false;}
+    let timer=null,resumeT=null,hovering=false,focused=false,manualUntil=0;
+    const start=()=>{if(!timer&&!hovering&&!focused&&!document.hidden&&Date.now()>=manualUntil) timer=setInterval(advance,3000);};
+    const stop=()=>{clearInterval(timer);timer=null;};
+    const pauseThenResume=()=>{stop();manualUntil=Date.now()+9000;clearTimeout(resumeT);resumeT=setTimeout(start,9050);};
+    prev.addEventListener('click',()=>{pauseThenResume();go(ft.scrollLeft-step());});
+    next.addEventListener('click',()=>{pauseThenResume();advance();});
+    const car=ft.closest('.carousel');
+    if(matchMedia('(hover: hover)').matches){
+      car.addEventListener('mouseenter',()=>{hovering=true;stop();});
+      car.addEventListener('mouseleave',()=>{hovering=false;start();});
     }
-    // horizontal drag scrolls the slider; vertical page-scroll over it doesn't pause anything
-    let down=false, sx=0, sl=0;
-    ft.addEventListener("pointerdown", e => { down=true; sx=e.clientX; sl=ft.scrollLeft; });
-    ft.addEventListener("pointermove", e => {
-      if (!down) return;
-      const dx = e.clientX - sx;
-      if (Math.abs(dx) > 8) { ft.classList.add("dragging"); ft.scrollLeft = sl - dx; pauseThenResume(); }
-    });
-    const up = () => { down=false; ft.classList.remove("dragging"); };
-    ft.addEventListener("pointerup", up); ft.addEventListener("pointercancel", up);
+    car.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){focused=true;stop();}}); // keyboard focus only, not mouse clicks
+    car.addEventListener('focusout',e=>{if(!car.contains(e.relatedTarget)){focused=false;pauseThenResume();}});
+    let down=false,sx=0,sl=0;
+    ft.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=ft.scrollLeft;});
+    ft.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>8){ft.classList.add('dragging');ft.scrollLeft=sl-dx;pauseThenResume();}});
+    const up=()=>{down=false;ft.classList.remove('dragging');};
+    ft.addEventListener('pointerup',up);ft.addEventListener('pointercancel',up);
+    ft.addEventListener('touchstart',pauseThenResume,{passive:true});
+    document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+    ft.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
     start();
+  }
+
+  // Soft fade-in as sections scroll into view (skipped when the visitor prefers reduced motion).
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    const targets=$$('.card,.step,.tcard,.faq details,.detail .info,.detail .artcol,.about .portrait,.about .bio,.story-text,.sec-head,.hero > div');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(el=>{
+      const sibs=[...el.parentElement.children].filter(c=>c.matches('.card,.step,.tcard'));
+      const i=sibs.indexOf(el); if(i>0) el.style.transitionDelay=(Math.min(i,6)*70)+'ms';
+      el.classList.add('rv'); io.observe(el);
+    });
   }
 
   setLang(lang);
