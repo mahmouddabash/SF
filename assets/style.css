@@ -358,3 +358,9 @@ html[lang="ar"] .form-done h3{font-family:"El Messiri",serif;font-weight:700}
 .form-fail p{color:var(--ink);font-size:14.5px;margin-bottom:12px;line-height:1.7}
 html[data-theme="dark"] .form-fail{border-color:#6b3a30;background:rgba(240,161,142,.06)}
 .form.is-done > :not(.form-done){display:none}
+
+/* phones: wider slider cards with the next one peeking, so it reads as swipeable */
+@media(max-width:640px){
+  .feat .track{gap:16px}
+  .feat .card{flex-basis:80%}
+}
