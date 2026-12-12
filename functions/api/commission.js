@@ -12,7 +12,8 @@ const LIMITS = { name: 100, contact: 150, type: 60, deliver: 60, city: 200, note
 const TYPES = ["Commissioned piece", "From a photo", "Buy an available piece", "Other",
   "عمل حسب الطلب", "رسمة من صورة", "شراء لوحة متاحة", "أخرى"];
 const DELIVERS = ["Delivery", "Pickup", "Digital file", "توصيل", "استلام شخصي", "ملف رقمي"];
-const MAX_BODY = 8 * 1024;
+const MAX_BODY = 6 * 1024 * 1024;   // room for one reference photo (≤4 MB) sent as base64
+const MAX_PHOTO = 4 * 1024 * 1024;
 const MIN_FILL_MS = 3000;          // a person takes longer than this to fill the form
 const RATE = { max: 5, windowSec: 600 }; // per visitor IP, per Cloudflare location
 
@@ -26,6 +27,23 @@ const esc = s => String(s).replace(/[&<>"']/g, c =>
 
 const isEmail = s => /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/.test(s);
 const isPhone = s => /^\+?[\d\s\-()]{7,20}$/.test(s);
+
+// Optional reference photo: JPEG, PNG or WebP only, checked by its first bytes, not by its label.
+function readPhoto(p) {
+  if (!p) return null;
+  if (typeof p !== "object" || typeof p.data !== "string") return { error: "photo" };
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(p.data)) return { error: "photo" };
+  const size = Math.floor(p.data.length * 3 / 4);
+  if (size > MAX_PHOTO) return { error: "photo_size" };
+  const head = atob(p.data.slice(0, 24));
+  const b = [...head].map(c => c.charCodeAt(0));
+  let ext = null;
+  if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) ext = "jpg";
+  else if (b[0] === 0x89 && head.slice(1, 4) === "PNG") ext = "png";
+  else if (head.slice(0, 4) === "RIFF" && head.slice(8, 12) === "WEBP") ext = "webp";
+  if (!ext) return { error: "photo" };
+  return { filename: `reference-photo.${ext}`, content: p.data, size };
+}
 
 async function overLimit(request) {
   if (typeof caches === "undefined" || !caches.default) return false;
@@ -69,6 +87,9 @@ export async function onRequestPost({ request, env }) {
   if (!DELIVERS.includes(f.deliver)) f.deliver = "—";
   const lang = f.lang === "ar" ? "ar" : "en";
 
+  const photo = readPhoto(data.photo);
+  if (photo?.error) return json(422, { error: photo.error });
+
   if (await overLimit(request)) return json(429, { error: "rate" });
   if (!env.RESEND_API_KEY) return json(503, { error: "not_configured" });
 
@@ -76,6 +97,7 @@ export async function onRequestPost({ request, env }) {
     ["Name", f.name], ["Contact", f.contact], ["Type", f.type],
     ["Receiving", f.deliver], ["City / address", f.city || "—"],
     ["Language", lang === "ar" ? "Arabic" : "English"],
+    ["Reference photo", photo ? `attached (${Math.round(photo.size / 1024)} KB)` : "—"],
   ];
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#222">
     <h2 style="font-weight:600">New commission request</h2>
@@ -93,6 +115,7 @@ export async function onRequestPost({ request, env }) {
     html, text,
   };
   if (isEmail(f.contact)) email.reply_to = f.contact;
+  if (photo) email.attachments = [{ filename: photo.filename, content: photo.content }];
 
   try {
     const r = await fetch("https://api.resend.com/emails", {

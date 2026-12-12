@@ -24,6 +24,7 @@ en: {
   photoLabel:"View photo",
   copyFailed:"Copy this message manually:",
   lContact:"Email or WhatsApp number", phContact:"So I can reply to you", errContact:"Please add an email or WhatsApp number so I can reply.",
+  lPhoto:"Reference photo (optional)", photoHint:"A photo for a portrait or idea. It’s resized on your device before sending.", photoRemove:"Remove", photoErr:"This photo couldn’t be read. Please try a JPG or PNG.", photoBig:"That file is too large. Please choose a photo under 25 MB.", failPhoto:"Your email app will open with your request — please attach the photo there, or send it on Instagram.",
   sendRequest:"Send request", sending:"Sending…", doneTitle:"Request sent", doneText:"Thank you — your request reached Safiyah. She will reply to you soon.", sendAnother:"Send another request",
   failGeneric:"The request couldn’t be sent right now. You can send it by email instead — your details are already filled in.", failRate:"Too many requests in a short time. Please try again in a few minutes, or send it by email.",
   formPrivacy:"Your details are sent only to the artist and are used only to reply to your request.",
@@ -59,15 +60,11 @@ en: {
   crumbGallery:"Gallery",
   specMedium:"Medium", specSize:"Size", specYear:"Year", specStatus:"Status", specPrice:"Price",
   sizeOnRequest:"Ask for dimensions",
-  orderThis:"Order this piece", soldCta:"Commission a similar piece", commissionedNote:"Commissioned artwork",
+  askIg:"Ask on Instagram", orderThis:"Order this piece", soldCta:"Commission a similar piece", commissionedNote:"Commissioned artwork",
   storyEyebrow:"The Story", share:"Share", printsAvailable:"Prints available", specPrints:"Prints", printsValue:"Available — price by size", orderPrint:"Order a print", linkCopied:"Link copied 📋", nfTitle:"This page faded away…", nfText:"…like memories. The piece you're looking for isn't here — but the gallery is full of ones that are.", nfBtn:"Back to the gallery", 
-  testiEyebrow:"Collectors", testiTitle:"Words from collectors",
+  testiEyebrow:"Collectors", testiTitle:"From a collector",
   t1q:"“Thank you so much for this incredible piece of art — it's hard to put into words how much it means to me. You've captured not just my likeness, but a piece of my spirit. Knowing this is your first commissioned work and my first ever painting makes it even more special. If I had to describe it in one sentence: it will bring me closer to God.”",
   t1n:"Dubai",
-  t2q:"“I bought Freedom after seeing it once online. In real life the texture is breathtaking — photos don't do it justice.”",
-  t2n:"Egypt",
-  t3q:"“It felt like the painting knew me before I knew it. Beautifully packed, safely delivered.”",
-  t3n:"Dubai", askIg:"Ask on Instagram",
   relatedTitle:"More works",
   aboutEyebrow:"The Artist", aboutTitle:"About Safiyah",
   aboutQuote:"“Art is what made me feel alive, not just exist.”",
@@ -122,6 +119,7 @@ ar: {
   photoLabel:"عرض الصورة",
   copyFailed:"انسخ الرسالة يدويًا:",
   lContact:"الإيميل أو رقم الواتساب", phContact:"عشان أقدر أرد عليك", errContact:"من فضلك اكتب إيميل أو رقم واتساب عشان أقدر أرد.",
+  lPhoto:"صورة مرجعية (اختياري)", photoHint:"صورة للبورتريه أو للفكرة. بيتصغّر حجمها على جهازك قبل الإرسال.", photoRemove:"إزالة", photoErr:"تعذّرت قراءة الصورة. جرّب صورة JPG أو PNG.", photoBig:"الملف كبير جدًا. اختر صورة أقل من 25 ميجا.", failPhoto:"تطبيق الإيميل هيفتح بطلبك — من فضلك أرفق الصورة هناك، أو ابعتها على إنستغرام.",
   sendRequest:"أرسل الطلب", sending:"جارٍ الإرسال…", doneTitle:"تم إرسال الطلب", doneText:"شكرًا — طلبك وصل لصفية، وهترد عليك قريبًا.", sendAnother:"إرسال طلب آخر",
   failGeneric:"تعذّر إرسال الطلب حاليًا. تقدر تبعته بالإيميل — بياناتك جاهزة في الرسالة.", failRate:"طلبات كثيرة في وقت قصير. حاول بعد دقائق، أو ابعته بالإيميل.",
   formPrivacy:"بياناتك بتوصل للفنانة بس، وبتُستخدم للرد على طلبك فقط.",
@@ -157,15 +155,11 @@ ar: {
   crumbGallery:"المعرض",
   specMedium:"الخامة", specSize:"المقاس", specYear:"السنة", specStatus:"الحالة", specPrice:"السعر",
   sizeOnRequest:"اسأل عن الأبعاد",
-  orderThis:"اطلب هذه اللوحة", soldCta:"اطلب عملاً مشابهاً", commissionedNote:"عمل حسب الطلب",
+  askIg:"اسأل على إنستغرام", orderThis:"اطلب هذه اللوحة", soldCta:"اطلب عملاً مشابهاً", commissionedNote:"عمل حسب الطلب",
   storyEyebrow:"القصة", share:"مشاركة", printsAvailable:"نسخ مطبوعة متاحة", specPrints:"نسخ مطبوعة", printsValue:"متاحة — السعر حسب المقاس", orderPrint:"اطلب نسخة مطبوعة", linkCopied:"اتنسخ اللينك 📋", nfTitle:"الصفحة دي تلاشت…", nfText:"…زي الذكريات. اللوحة اللي بتدوّر عليها مش هنا — لكن المعرض مليان لوحات موجودة.", nfBtn:"ارجع للمعرض",
-  testiEyebrow:"المقتنون", testiTitle:"من كلام المقتنين",
+  testiEyebrow:"المقتنون", testiTitle:"كلمة من أحد المقتنين",
   t1q:"«شكرًا جزيلًا على هذا العمل الفني المذهل — يصعب أن أصف بالكلمات كم يعني لي. لم تلتقطي ملامحي فقط، بل قطعةً من روحي. وكونها أول عمل لكِ حسب الطلب وأول لوحة أقتنيها على الإطلاق يجعلها أكثر خصوصية. ولو وصفتها بجملة واحدة: ستقرّبني إلى الله.»",
   t1n:"دبي",
-  t2q:"«اشتريت حرية بعد ما شفتها مرة واحدة أونلاين. في الحقيقة الملمس مبهر — الصور مش بتوفّيها حقها.»",
-  t2n:"مصر",
-  t3q:"«حسّيت إن اللوحة عارفاني قبل ما أعرفها. التغليف والتوصيل كانوا ممتازين.»",
-  t3n:"دبي", askIg:"اسأل على إنستغرام",
   relatedTitle:"أعمال أخرى",
   aboutEyebrow:"الفنانة", aboutTitle:"عن صفية",
   aboutQuote:"«الفن هو ما جعلني أشعر أنني حيّة، لا مجرد موجودة.»",
@@ -279,14 +273,14 @@ const ARTWORKS = [
            ar:"يأتي الناس ويرحلون — بعضهم يبقى في أذهاننا للأبد، وآخرون يتلاشون.\n\nتعكس هذه اللوحة طريقة تذكّرنا ونسياننا للناس على مدار حياتنا. بعض الوجوه تظل واضحة بينما تذوب أخرى في الماضي، في رمزيةٍ لتبدّل الذكريات مع الوقت.\n\nتذكيرٌ بهشاشة الروابط الإنسانية: بعضها يترك أثرًا باقيًا، وبعضها يختفي بصمت."},
     m:{en:"Acrylic and collage on canvas", ar:"أكريليك وكولاج على كانفاس"},
     s:{en:"50 × 50 cm", ar:"50 × 50 سم"} },
-].map(a => (a.img="images/"+a.id+".webp", a.thumb="images/"+a.id+"-thumb.webp", a));
+].map(a => (a.img="/images/"+a.id+".webp", a.thumb="/images/"+a.id+"-thumb.webp", a));
 
 /* ═══ engine ═══ */
 const $  = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 function readPref(key){ try { return localStorage.getItem(key); } catch { return null; } }
 function writePref(key,value){ try { localStorage.setItem(key,value); } catch {} }
-let lang = readPref("sf-lang")==="ar" ? "ar" : "en";
+let lang = document.documentElement.lang==="ar" ? "ar" : "en";   // each page is written in one language; /ar/ holds the Arabic copies
 
 function setLang(L){
   lang = L; writePref("sf-lang", L);
@@ -345,7 +339,6 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme(document.documentElement.dataset.theme);
 
   // language button
-  $$(".lang").forEach(b => b.addEventListener("click", () => setLang(lang==="en"?"ar":"en")));
 
   // whatsapp links
   $$(".wa-link").forEach(a => a.href = "https://wa.me/" + WHATSAPP);
@@ -413,6 +406,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const nameEl=$('#f-name'),contactEl=$('#f-contact'),err=$('#formErr');
     const sendBtn=$('#sendBtn'),done=$('#formDone'),fail=$('#formFail'),failText=$('#formFailText'),failMail=$('#failMail');
     const started=Date.now();
+    let photo=null;  // {data: base64 JPEG, kb}
+    const photoIn=$('#f-photo'), prev=$('#photoPreview');
+    function clearPhoto(){ photo=null; if(photoIn) photoIn.value=''; if(prev) prev.hidden=true; }
+    // Shrink to at most 2000px and ~3 MB on the device, as JPEG (also turns iPhone HEIC into JPEG).
+    async function prepPhoto(file){
+      if(file.size>25*1024*1024){ toast(I18N[lang].photoBig); return clearPhoto(); }
+      const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file);});
+      const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});
+      const k=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas'); c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      let q=.85,out=c.toDataURL('image/jpeg',q);
+      while(out.length>4_000_000&&q>.4){q-=.15;out=c.toDataURL('image/jpeg',q);}
+      photo={data:out.split(',')[1],kb:Math.round(out.length*.75/1024)};
+      $('#photoImg').src=out; $('#photoInfo').textContent=file.name.slice(0,40)+' · '+photo.kb+' KB'; prev.hidden=false;
+    }
+    photoIn?.addEventListener('change',async()=>{
+      const f=photoIn.files[0]; if(!f) return clearPhoto();
+      try{ await prepPhoto(f); }catch{ toast(I18N[lang].photoErr); clearPhoto(); }
+    });
+    $('#photoRemove')?.addEventListener('click',clearPhoto);
     const contactOk=v=>/^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/.test(v)||/^\+?[\d\s\-()]{7,20}$/.test(v);
     function showErr(el,key){
       err.textContent=I18N[lang][key]; err.classList.add('show');
@@ -438,20 +452,20 @@ document.addEventListener("DOMContentLoaded", () => {
       try{
         const res=await fetch('/api/commission',{method:'POST',headers:{'content-type':'application/json'},
           body:JSON.stringify({name:nameEl.value,contact:contactEl.value,type:$('#f-type').value,deliver:$('#f-deliver').value,
-            city:$('#f-city').value,notes:$('#f-notes').value,lang,started,website:$('#f-website')?.value||''})});
+            city:$('#f-city').value,notes:$('#f-notes').value,lang,started,website:$('#f-website')?.value||'',photo:photo?{data:photo.data}:undefined})});
         status=res.status;
       }catch{ status=0; }
       setBusy(false);
-      if(status===503){ location.href=mailtoHref(); return; } // email service not set up yet: open the visitor's email app as before
+      if(status===503&&!photo){ location.href=mailtoHref(); return; } // email service not set up yet: open the visitor's email app as before
       if(status===200){
         form.classList.add('is-done'); done.hidden=false; done.focus();
       }else{
-        failText.textContent=I18N[lang][status===429?'failRate':'failGeneric'];
+        failText.textContent=I18N[lang][status===429?'failRate':(photo?'failPhoto':'failGeneric')];
         failMail.href=mailtoHref(); fail.hidden=false;
       }
     });
     $('#formAgain')?.addEventListener('click',()=>{
-      form.reset(); form.classList.remove('is-done'); done.hidden=true; nameEl.focus();
+      form.reset(); clearPhoto(); form.classList.remove('is-done'); done.hidden=true; nameEl.focus();
     });
     $('#copyRequest').addEventListener('click',()=>{if(validate()) copyOrShow(buildFormMsg(),I18N[lang].copyRequestOk);});
   }
@@ -590,6 +604,8 @@ document.addEventListener("DOMContentLoaded", () => {
     start();
   }
 
+  // Hero image sizes: each phone downloads the smallest version that is still sharp on its screen.
+  const HERO={"fear":{"ratio":0.5021,"srcset":"/images/hero/fear-600.webp 301w, /images/hero/fear-1000.webp 502w, /images/fear.webp 703w"},"dreamy-forest":{"ratio":0.6371,"srcset":"/images/hero/dreamy-forest-600.webp 382w, /images/hero/dreamy-forest-1000.webp 637w, /images/dreamy-forest.webp 892w"},"finding-your-true-north":{"ratio":1.4085,"srcset":"/images/hero/finding-your-true-north-600.webp 845w, /images/finding-your-true-north.webp 1400w"},"trapped-in-silence":{"ratio":0.6693,"srcset":"/images/hero/trapped-in-silence-600.webp 402w, /images/hero/trapped-in-silence-1000.webp 669w, /images/trapped-in-silence.webp 937w"},"memories":{"ratio":0.9977,"srcset":"/images/hero/memories-600.webp 599w, /images/hero/memories-1000.webp 998w, /images/memories.webp 1277w"}};
   // Hero: cross-fades between the available originals every 5s. Sold works drop out
   // automatically (from ARTWORKS status). Hover or a hidden tab pauses it.
   const stage=$('#heroStage');
@@ -605,12 +621,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const a=ARTWORKS.find(x=>x.id===id), im=new Image();
       im.decoding='async'; im.dataset.id=id; im.dataset.artAlt=id;
       im.alt=a.t[lang]+(lang==='ar'?' — لوحة لصفية فتحي':' — painting by Safiyah Fathy');
+      const hs=HERO[id];
+      if(hs){ im.sizes=Math.round(Math.min(stage.clientHeight*hs.ratio,stage.clientWidth))+'px'; im.srcset=hs.srcset; }
       im.src=a.img; stage.append(im); imgs[id]=im; return im;
     }
     function show(id){
       const next=imgFor(id), swap=()=>{
         Object.values(imgs).forEach(im=>im.classList.toggle('on',im===next));
-        link.href='artwork-'+id+'.html';
+        link.href='artwork-'+id;
         titleEl.dataset.artTitle=id; titleEl.textContent=ARTWORKS.find(x=>x.id===id).t[lang];
       };
       next.complete&&next.naturalWidth ? swap() : next.addEventListener('load',swap,{once:true});
