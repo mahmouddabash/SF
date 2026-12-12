@@ -364,3 +364,10 @@ html[data-theme="dark"] .form-fail{border-color:#6b3a30;background:rgba(240,161,
   .feat .track{gap:16px}
   .feat .card{flex-basis:80%}
 }
+
+/* hero cross-fade: paintings stack in a fixed frame so the layout never jumps */
+.hero-stage{display:grid;grid-template:100% / 100%;place-items:center;height:clamp(360px,65vh,610px)}
+.hero-stage img{grid-area:1/1;max-height:100%!important;max-width:100%;opacity:0;transition:opacity 1.4s ease}
+.hero-stage img.on{opacity:1}
+@media(max-width:820px){.hero-stage{height:55vh}}
+@media(prefers-reduced-motion:reduce){.hero-stage img{transition:none}}

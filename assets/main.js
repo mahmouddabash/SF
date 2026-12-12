@@ -583,6 +583,43 @@ document.addEventListener("DOMContentLoaded", () => {
     start();
   }
 
+  // Hero: cross-fades between the available originals every 5s. Sold works drop out
+  // automatically (from ARTWORKS status). Hover or a hidden tab pauses it.
+  const stage=$('#heroStage');
+  if(stage){
+    const link=stage.closest('a'), titleEl=$('#heroTitle');
+    const first=stage.querySelector('img');
+    const ids=ARTWORKS.filter(a=>a.status==='available').map(a=>a.id);
+    const order=[first.dataset.id,...ids.filter(id=>id!==first.dataset.id)].filter(id=>ids.includes(id)||id===first.dataset.id);
+    const imgs={[first.dataset.id]:first};
+    let idx=0,timer=null,hovering=false;
+    function imgFor(id){
+      if(imgs[id]) return imgs[id];
+      const a=ARTWORKS.find(x=>x.id===id), im=new Image();
+      im.decoding='async'; im.dataset.id=id; im.dataset.artAlt=id;
+      im.alt=a.t[lang]+(lang==='ar'?' — لوحة لصفية فتحي':' — painting by Safiyah Fathy');
+      im.src=a.img; stage.append(im); imgs[id]=im; return im;
+    }
+    function show(id){
+      const next=imgFor(id), swap=()=>{
+        Object.values(imgs).forEach(im=>im.classList.toggle('on',im===next));
+        link.href='artwork-'+id+'.html';
+        titleEl.dataset.artTitle=id; titleEl.textContent=ARTWORKS.find(x=>x.id===id).t[lang];
+      };
+      next.complete&&next.naturalWidth ? swap() : next.addEventListener('load',swap,{once:true});
+    }
+    const tick=()=>{ idx=(idx+1)%order.length; show(order[idx]); imgFor(order[(idx+1)%order.length]); };
+    const start=()=>{ if(!timer&&!hovering&&!document.hidden&&order.length>1) timer=setInterval(tick,5000); };
+    const stop=()=>{ clearInterval(timer); timer=null; };
+    if(matchMedia('(hover: hover)').matches){
+      link.addEventListener('mouseenter',()=>{hovering=true;stop();});
+      link.addEventListener('mouseleave',()=>{hovering=false;start();});
+    }
+    document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+    const begin=()=>{ if(order[1]) imgFor(order[1]); start(); };   // fetch the next painting only after the page has loaded
+    document.readyState==='complete' ? begin() : window.addEventListener('load',begin,{once:true});
+  }
+
   // Soft fade-in as sections scroll into view (skipped when the visitor prefers reduced motion).
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     const targets=$$('.card,.step,.tcard,.faq details,.detail .info,.detail .artcol,.about .portrait,.about .bio,.story-text,.sec-head,.hero > div');
