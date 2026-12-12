@@ -287,14 +287,6 @@ const $$ = s => document.querySelectorAll(s);
 function readPref(key){ try { return localStorage.getItem(key); } catch { return null; } }
 function writePref(key,value){ try { localStorage.setItem(key,value); } catch {} }
 let lang = readPref("sf-lang")==="ar" ? "ar" : "en";
-let theme = ["light","dark"].includes(readPref("sf-theme")) ? readPref("sf-theme") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
-const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2z"/></svg>';
-function setTheme(t){
-  theme = t; writePref("sf-theme", t);
-  document.documentElement.dataset.theme = t;
-  $$(".theme").forEach(b => { b.innerHTML = t==="dark" ? SUN : MOON; b.setAttribute("aria-pressed", String(t==="dark")); });
-}
 
 function setLang(L){
   lang = L; writePref("sf-lang", L);
@@ -335,10 +327,25 @@ function fillSelect(sel, opts){
 
 /* ═══ wiring on load ═══ */
 document.addEventListener("DOMContentLoaded", () => {
-  // lang + theme buttons
+  // theme button: overrides the device setting for this visit; the device setting wins again on change
+  const darkMQ=matchMedia('(prefers-color-scheme: dark)');
+  const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
+  const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2z"/></svg>';
+  function applyTheme(t){
+    document.documentElement.dataset.theme=t;
+    $$('.theme').forEach(b=>{b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-pressed',String(t==='dark'));});
+  }
+  $$('.theme').forEach(b=>b.addEventListener('click',()=>{
+    const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    try{ t===(darkMQ.matches?'dark':'light') ? sessionStorage.removeItem('sf-theme-visit') : sessionStorage.setItem('sf-theme-visit',t); }catch{}
+    applyTheme(t);
+  }));
+  const onDevice=()=>{ try{sessionStorage.removeItem('sf-theme-visit');}catch{} applyTheme(darkMQ.matches?'dark':'light'); };
+  darkMQ.addEventListener ? darkMQ.addEventListener('change',onDevice) : darkMQ.addListener(onDevice);
+  applyTheme(document.documentElement.dataset.theme);
+
+  // language button
   $$(".lang").forEach(b => b.addEventListener("click", () => setLang(lang==="en"?"ar":"en")));
-  $$(".theme").forEach(b => b.addEventListener("click", () => setTheme(theme==="dark"?"light":"dark")));
-  setTheme(theme);
 
   // whatsapp links
   $$(".wa-link").forEach(a => a.href = "https://wa.me/" + WHATSAPP);
