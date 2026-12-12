@@ -63,23 +63,27 @@
     <div class="intro">
       <div class="eyebrow" data-k="ordEyebrow">Order a piece</div>
       <h2 class="sec" style="margin-bottom:16px" data-k="ordTitle">Order an artwork</h2>
-      <p data-k="ordText">Fill in the details and send your request by email — or skip straight to my Instagram DMs.</p>
+      <p data-k="ordText">Fill in the details and your request reaches me directly — or skip straight to my Instagram DMs.</p>
       <a class="wa-direct ig-dm" href="https://ig.me/m/_safiyys" data-igsend target="_blank" rel="noopener" style="color:var(--accent)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg> <span data-k="igDm">Message me on Instagram</span></a>
     </div>
     <form class="form" id="commissionForm" action="mailto:safiyahxf@gmail.com" method="post" novalidate>
       <div class="field"><label for="f-name" data-k="lName">Name</label><input id="f-name" type="text" required autocomplete="name" maxlength="100" aria-describedby="formErr" data-kph="phName" placeholder="Your name"></div>
+      <div class="field"><label for="f-contact" data-k="lContact">Email or WhatsApp number</label><input id="f-contact" type="text" required autocomplete="email" inputmode="email" maxlength="150" aria-describedby="formErr" data-kph="phContact" placeholder="So I can reply to you"></div>
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="field two">
         <div class="field"><label for="f-type" data-k="lType">Type of request</label><select id="f-type"><option>Commissioned piece</option><option>From a photo</option><option>Buy an available piece</option><option>Other</option></select></div>
         <div class="field"><label for="f-deliver" data-k="lDeliver">Receiving method</label><select id="f-deliver"><option>Delivery</option><option>Pickup</option><option>Digital file</option></select></div>
       </div>
       <div class="field"><label for="f-city" data-k="lCity">City / delivery address (optional)</label><input id="f-city" type="text" maxlength="200" autocomplete="address-level2" data-kph="phCity" placeholder="e.g. Cairo — ..."></div>
       <div class="field"><label for="f-notes" data-k="lNotes">Details</label><textarea id="f-notes" maxlength="1500" data-kph="phNotes" placeholder="Idea, size, colours, deadline ..."></textarea></div>
-      <button class="send email" type="submit" id="sendBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width:20px;height:20px"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg> <span data-k="sendEmail">Send request via Email</span></button>
+      <button class="send email" type="submit" id="sendBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width:20px;height:20px"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg> <span data-k="sendRequest">Send request</span></button>
       <a class="send igbtn" href="https://ig.me/m/_safiyys" data-igsend target="_blank" rel="noopener" style="text-decoration:none;margin-top:12px"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg> <span data-k="igDm">Message me on Instagram</span></a>
       <button class="send igbtn" type="button" id="copyRequest" data-k="copyRequest">Copy request</button>
       <div class="err" id="formErr" role="alert" data-k="err">Please enter your name first.</div>
-      <p class="hint" data-k="hint">Your email app will open with a ready-made message containing your details — review it, then hit send.</p>
-      <p class="hint" data-k="formPrivacy">Only share the city and details needed for your inquiry. Nothing is sent until you choose a contact method.</p>
+      <div class="form-done" id="formDone" hidden role="status" tabindex="-1"><h3 data-k="doneTitle">Request sent</h3><p data-k="doneText">Thank you — your request reached Safiyah. She will reply to you soon.</p><button class="send igbtn" type="button" id="formAgain" data-k="sendAnother">Send another request</button></div>
+      <div class="form-fail" id="formFail" hidden role="alert"><p id="formFailText"></p><a class="send email" id="failMail" href="mailto:safiyahxf@gmail.com" style="text-decoration:none" data-k="sendEmail">Send request via Email</a></div>
+      <p class="hint" data-k="hint">Your request goes straight to Safiyah’s inbox — no email app needed.</p>
+      <p class="hint" data-k="formPrivacy">Your details are sent only to the artist and are used only to reply to your request.</p>
       <a class="direct-email" href="mailto:safiyahxf@gmail.com" data-k="emailDirect">Email the artist</a>
       <noscript><p>JavaScript is needed for the request builder. You can still contact the artist directly by email or Instagram.</p><style>#sendBtn,#copyRequest{display:none}</style></noscript>
     </form>

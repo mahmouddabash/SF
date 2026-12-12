@@ -23,7 +23,10 @@ en: {
   zoomReset:"Reset zoom",
   photoLabel:"View photo",
   copyFailed:"Copy this message manually:",
-  formPrivacy:"Only share the city and details needed for your inquiry. Nothing is sent until you choose a contact method.",
+  lContact:"Email or WhatsApp number", phContact:"So I can reply to you", errContact:"Please add an email or WhatsApp number so I can reply.",
+  sendRequest:"Send request", sending:"Sending…", doneTitle:"Request sent", doneText:"Thank you — your request reached Safiyah. She will reply to you soon.", sendAnother:"Send another request",
+  failGeneric:"The request couldn’t be sent right now. You can send it by email instead — your details are already filled in.", failRate:"Too many requests in a short time. Please try again in a few minutes, or send it by email.",
+  formPrivacy:"Your details are sent only to the artist and are used only to reply to your request.",
   copyRequest:"Copy request",
   emailDirect:"Email the artist",
   heroFeatured:"Explore featured work",
@@ -80,14 +83,14 @@ en: {
   s4t:"Creation", s4p:"Your piece is painted, with progress photos along the way.",
   s5t:"Delivery", s5p:"Carefully packed and delivered — or collected in person.",
   ordEyebrow:"Order a piece", ordTitle:"Order an artwork",
-  ordText:"Fill in the details and send your request by email — or skip straight to my Instagram DMs.",
+  ordText:"Fill in the details and your request reaches me directly — or skip straight to my Instagram DMs.",
   igDm:"Message me on Instagram", sendEmail:"Send request via Email", copied:"Message copied — just paste it in the chat 📋",
   lName:"Name", phName:"Your name",
   lType:"Type of request", lDeliver:"Receiving method",
   lCity:"City / delivery address (optional)", phCity:"e.g. Cairo — ...",
   lNotes:"Details", phNotes:"Idea, size, colours, deadline ...",
   send:"Send order via WhatsApp", err:"Please enter your name first.",
-  hint:"Your email app will open with a ready-made message containing your details — review it, then hit send.",
+  hint:"Your request goes straight to Safiyah’s inbox — no email app needed.",
   faqTitle:"Frequently asked questions",
   q1:"How long does a commission take?", a1:"Depending on size and complexity, delivery takes from a month and a half to three months after the concept is agreed. You'll get a clear timeline before we start.",
   q2:"How is pricing determined?", a2:"Price depends on the size of the canvas and the complexity of the piece. Message me with your idea and I'll give you a clear quote — no obligation.",
@@ -118,7 +121,10 @@ ar: {
   zoomReset:"إعادة ضبط التكبير",
   photoLabel:"عرض الصورة",
   copyFailed:"انسخ الرسالة يدويًا:",
-  formPrivacy:"شارك المدينة والتفاصيل الضرورية فقط. لن يُرسل شيء حتى تختار وسيلة التواصل.",
+  lContact:"الإيميل أو رقم الواتساب", phContact:"عشان أقدر أرد عليك", errContact:"من فضلك اكتب إيميل أو رقم واتساب عشان أقدر أرد.",
+  sendRequest:"أرسل الطلب", sending:"جارٍ الإرسال…", doneTitle:"تم إرسال الطلب", doneText:"شكرًا — طلبك وصل لصفية، وهترد عليك قريبًا.", sendAnother:"إرسال طلب آخر",
+  failGeneric:"تعذّر إرسال الطلب حاليًا. تقدر تبعته بالإيميل — بياناتك جاهزة في الرسالة.", failRate:"طلبات كثيرة في وقت قصير. حاول بعد دقائق، أو ابعته بالإيميل.",
+  formPrivacy:"بياناتك بتوصل للفنانة بس، وبتُستخدم للرد على طلبك فقط.",
   copyRequest:"نسخ الطلب",
   emailDirect:"راسل الفنانة بالإيميل",
   heroFeatured:"استكشف العمل المميز",
@@ -175,14 +181,14 @@ ar: {
   s4t:"التنفيذ", s4p:"تُرسم لوحتك مع صور لمراحل العمل أولاً بأول.",
   s5t:"التسليم", s5p:"تغليف بعناية وتوصيل — أو استلام شخصي.",
   ordEyebrow:"اطلب عملك", ordTitle:"اطلب عملاً فنياً",
-  ordText:"املأ التفاصيل وأرسل طلبك عبر الإيميل — أو انتقل مباشرةً لرسائل إنستغرام.",
+  ordText:"املأ التفاصيل وطلبك هيوصلني مباشرةً — أو انتقل لرسائل إنستغرام.",
   igDm:"راسلني على إنستغرام", sendEmail:"أرسل الطلب عبر الإيميل", copied:"اتنسخت الرسالة — الصقها في الشات 📋",
   lName:"الاسم", phName:"اسمك الكريم",
   lType:"نوع الطلب", lDeliver:"طريقة الاستلام",
   lCity:"المدينة / العنوان للتوصيل (اختياري)", phCity:"مثال: القاهرة — حيّ ...",
   lNotes:"التفاصيل", phNotes:"الفكرة، المقاس، الألوان، الموعد المطلوب ...",
   send:"أرسل الطلب عبر واتساب", err:"من فضلك اكتب اسمك أولاً.",
-  hint:"سيفتح تطبيق الإيميل برسالة جاهزة فيها تفاصيلك — راجعها ثم اضغط إرسال.",
+  hint:"طلبك بيوصل مباشرةً لإيميل صفية — من غير ما تحتاج تطبيق إيميل.",
   faqTitle:"أسئلة شائعة",
   q1:"كم يستغرق تنفيذ العمل حسب الطلب؟", a1:"حسب المقاس والتفاصيل، مدة التسليم تتراوح من شهر ونصف إلى ثلاثة أشهر بعد الاتفاق على الفكرة. ستعرف المدة بوضوح قبل البدء.",
   q2:"كيف يُحدَّد السعر؟", a2:"السعر يعتمد على مقاس الكانفاس وتفاصيل العمل. ابعت فكرتك وستصلك تسعيرة واضحة — بدون أي التزام.",
@@ -353,6 +359,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let msg=M.hi+"\n"+M.intro+"\n\n";
     const name=($("#f-name")?.value||"").trim();
     if(name) msg+="• "+M.name+": "+name+"\n";
+    const contact=($("#f-contact")?.value||"").trim();
+    if(contact) msg+="• "+(lang==="ar"?"التواصل":"Contact")+": "+contact+"\n";
     if($("#f-type"))    msg+="• "+M.type+": "+$("#f-type").value+"\n";
     if($("#f-deliver")) msg+="• "+M.deliver+": "+$("#f-deliver").value+"\n";
     const city=($("#f-city")?.value||"").trim(), notes=($("#f-notes")?.value||"").trim();
@@ -395,17 +403,48 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
   const form=$('#commissionForm');
   if(form){
-    const nameEl=$('#f-name'),err=$('#formErr');
-    function validate(){
-      const ok=!!nameEl.value.trim();
-      err.classList.toggle('show',!ok); nameEl.setAttribute('aria-invalid',String(!ok));
-      if(!ok) nameEl.focus(); return ok;
+    const nameEl=$('#f-name'),contactEl=$('#f-contact'),err=$('#formErr');
+    const sendBtn=$('#sendBtn'),done=$('#formDone'),fail=$('#formFail'),failText=$('#formFailText'),failMail=$('#failMail');
+    const started=Date.now();
+    const contactOk=v=>/^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/.test(v)||/^\+?[\d\s\-()]{7,20}$/.test(v);
+    function showErr(el,key){
+      err.textContent=I18N[lang][key]; err.classList.add('show');
+      el.setAttribute('aria-invalid','true'); el.focus(); return false;
     }
-    nameEl.addEventListener('input',()=>{err.classList.remove('show');nameEl.removeAttribute('aria-invalid');});
-    form.addEventListener('submit',e=>{
-      e.preventDefault(); if(!validate()) return;
-      const subject=(lang==='ar'?'طلب عمل فني — ':'Commission request — ')+nameEl.value.trim();
-      location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(buildFormMsg());
+    function validate(needContact){
+      err.classList.remove('show'); nameEl.removeAttribute('aria-invalid'); contactEl?.removeAttribute('aria-invalid');
+      if(!nameEl.value.trim()) return showErr(nameEl,'err');
+      if(needContact && contactEl && !contactOk(contactEl.value.trim())) return showErr(contactEl,'errContact');
+      return true;
+    }
+    [nameEl,contactEl].forEach(el=>el?.addEventListener('input',()=>{err.classList.remove('show');el.removeAttribute('aria-invalid');}));
+    const mailtoHref=()=>'mailto:'+EMAIL+'?subject='+encodeURIComponent((lang==='ar'?'طلب عمل فني — ':'Commission request — ')+nameEl.value.trim())+'&body='+encodeURIComponent(buildFormMsg());
+    function setBusy(b){
+      sendBtn.disabled=b; sendBtn.setAttribute('aria-busy',String(b));
+      sendBtn.querySelector('[data-k]').textContent=I18N[lang][b?'sending':'sendRequest'];
+    }
+    form.addEventListener('submit',async e=>{
+      e.preventDefault(); fail.hidden=true;
+      if(!validate(true)) return;
+      setBusy(true);
+      let status=0;
+      try{
+        const res=await fetch('/api/commission',{method:'POST',headers:{'content-type':'application/json'},
+          body:JSON.stringify({name:nameEl.value,contact:contactEl.value,type:$('#f-type').value,deliver:$('#f-deliver').value,
+            city:$('#f-city').value,notes:$('#f-notes').value,lang,started,website:$('#f-website')?.value||''})});
+        status=res.status;
+      }catch{ status=0; }
+      setBusy(false);
+      if(status===503){ location.href=mailtoHref(); return; } // email service not set up yet: open the visitor's email app as before
+      if(status===200){
+        form.classList.add('is-done'); done.hidden=false; done.focus();
+      }else{
+        failText.textContent=I18N[lang][status===429?'failRate':'failGeneric'];
+        failMail.href=mailtoHref(); fail.hidden=false;
+      }
+    });
+    $('#formAgain')?.addEventListener('click',()=>{
+      form.reset(); form.classList.remove('is-done'); done.hidden=true; nameEl.focus();
     });
     $('#copyRequest').addEventListener('click',()=>{if(validate()) copyOrShow(buildFormMsg(),I18N[lang].copyRequestOk);});
   }

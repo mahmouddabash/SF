@@ -345,3 +345,16 @@ html[data-theme="dark"] .band{color:var(--ink)}html[data-theme="dark"] .band .ct
 .feat .track.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 /* sold cards: label + badge sit at the two ends */
 .card .row .badge{margin-inline-start:auto}
+
+/* commission form: honeypot, sending, success and failure states */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send[aria-busy="true"]{opacity:.7;cursor:progress}
+.form-done{text-align:center;padding:8px 4px}
+.form-done h3{font-family:"Fraunces",serif;font-weight:500;font-size:26px;margin-bottom:10px}
+html[lang="ar"] .form-done h3{font-family:"El Messiri",serif;font-weight:700}
+.form-done p{color:var(--ink-soft);margin-bottom:22px;line-height:1.8}
+.form-done:focus{outline:none}
+.form-fail{margin-top:14px;padding:14px 16px;border:1px solid #d9a99b;border-radius:var(--r);background:rgba(180,84,63,.06)}
+.form-fail p{color:var(--ink);font-size:14.5px;margin-bottom:12px;line-height:1.7}
+html[data-theme="dark"] .form-fail{border-color:#6b3a30;background:rgba(240,161,142,.06)}
+.form.is-done > :not(.form-done){display:none}
